@@ -31,15 +31,21 @@ class Item(BaseModel):
         return f"<{self.title} = ${self.price}>"
 
     @staticmethod
-    def push_to_hub(dataset_name: str, train: list[Self], val: list[Self], test: list[Self]):
-        """Push Item lists to HuggingFace Hub"""
-        DatasetDict(
+    def push_to_hub(
+        dataset_name: str,
+        train: list[Self],
+        val: list[Self],
+        test: list[Self],
+        max_shard_size: str = "2GB",
+    ):
+        dd = DatasetDict(
             {
                 "train": Dataset.from_list([item.model_dump() for item in train]),
                 "validation": Dataset.from_list([item.model_dump() for item in val]),
                 "test": Dataset.from_list([item.model_dump() for item in test]),
             }
-        ).push_to_hub(dataset_name)
+        )
+        dd.push_to_hub(dataset_name, max_shard_size=max_shard_size)
 
     @classmethod
     def from_hub(cls, dataset_name: str) -> tuple[list[Self], list[Self], list[Self]]:
