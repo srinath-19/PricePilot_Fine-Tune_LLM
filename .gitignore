@@ -1,1 +1,7 @@
 .env
+/lite
+*__pycache__/
+.venv/
+baseline_models.ipynb
+pricer/preprocessor.py
+pricer/deep_neural_network.py
